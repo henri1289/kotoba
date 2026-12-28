@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kotoba – Japans oefenen</title>
+<meta name="description" content="Zie het Japanse woord en typ de vertaling in het Nederlands of Engels.">
+<meta name="theme-color" content="#edf1f5" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#111a2c" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kotoba">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<style>
+:root{color-scheme:light dark;--bg:#edf1f5;--card:#fff;--ink:#17233d;--soft:#56627a;--line:#d3dae4;--ai:#2b4a94;--on:#fff;--red:#c93a28;--ok:#24724f;--tint:#e1e8f5}
+@media(prefers-color-scheme:dark){:root{--bg:#111a2c;--card:#1a2540;--ink:#edf1f8;--soft:#a4b0c8;--line:#313e5c;--ai:#a6bdf5;--on:#13203d;--red:#ff9180;--ok:#7fd3a8;--tint:#26345a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+[lang=ja]{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif}
+main{max-width:560px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(88px + env(safe-area-inset-bottom))}
+h1{font-size:26px;margin:4px 0 2px;letter-spacing:-.02em}h2{font-size:18px;margin:28px 0 10px}p{margin:6px 0}.soft{color:var(--soft);font-size:14px}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.btn{min-height:46px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.main{background:var(--ai);border-color:var(--ai);color:var(--on)}.btn.wide{width:100%}.btn:disabled{opacity:.45}
+.btn.text{background:none;border:0;color:var(--ai);padding:10px 6px}.btn.del{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+.name{font-weight:700;font-size:17px;overflow-wrap:anywhere}.big{font-size:34px;line-height:1;color:var(--ai);width:52px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.chip{min-height:40px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:none;font-size:14px}
+.chip[aria-pressed=true]{background:var(--tint);border-color:var(--ai);font-weight:600}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:186px;min-height:56px;background:none;border:0;color:var(--soft);font-weight:600;font-size:14px}nav [aria-current]{color:var(--ai);box-shadow:inset 0 3px var(--ai)}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--ai)}
+.quiz{text-align:center;padding:18px 16px}.word{font-size:clamp(40px,14vw,68px);line-height:1.2;font-weight:600;overflow-wrap:anywhere}.word.long{font-size:clamp(26px,8vw,38px)}.word.nl{font-size:30px}
+.kana{font-size:24px;color:var(--soft);margin-top:2px}.spoil{margin:8px auto 0;min-height:40px;padding:6px 18px;border-radius:8px;border:0;background:var(--ink);color:var(--bg);font-size:14px}
+.spoil.open{background:var(--tint);color:var(--ink);font-size:18px}
+.answer+*{margin-top:12px}.zin{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:18px;line-height:2}.zin rt{font-size:11px;color:var(--soft)}
+.tries{display:flex;gap:6px;justify-content:center;margin:12px 0 0}.tries i{width:12px;height:12px;border-radius:50%;border:2px solid var(--red)}.tries i.x{background:var(--red)}
+.answer{display:flex;gap:8px}.answer input{flex:1;min-width:0;min-height:50px;font-size:18px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card)}
+.answer input:focus{outline:0;border-color:var(--ai)}.answer.fout input{border-color:var(--red)}.answer.goed input{border-color:var(--ok)}
+.msg{min-height:26px;margin:8px 0 12px;text-align:center}.msg b{font-size:18px}.ok{color:var(--ok)}.bad{color:var(--red)}.hint{font:600 20px ui-monospace,Menlo,monospace;letter-spacing:.06em}
+.solution small{display:block;font-size:16px;font-weight:400;color:var(--soft)}.solution{font-size:22px;font-weight:700;overflow-wrap:anywhere}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.grades button{padding:8px 2px;min-height:52px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600}.grades small{display:block;font-weight:400;color:var(--soft)}
+.grades [aria-pressed=true]{border:2px solid var(--ai);background:var(--tint)}
+.table{display:grid;gap:6px;grid-template-columns:repeat(5,1fr)}.table.c3{grid-template-columns:repeat(3,1fr)}
+.cell{min-height:60px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:25px;line-height:1.15;padding:6px 2px}.cell small{display:block;font-size:13px;color:var(--soft)}
+.cell.l1{background:var(--tint)}.cell.l2{background:var(--ai);color:var(--on)}.cell.l2 small{color:inherit}
+label.f{display:grid;gap:4px;margin:12px 0;font-weight:600;font-size:15px}select,input[type=number]{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:6px 10px;width:100%;font-size:16px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--ai)}
+.prev{border-top:1px solid var(--line);padding:8px 0}
+.l{cursor:help;border-radius:4px}.l:hover,.l.on{background:var(--tint);color:var(--ai)}
+#tip{position:fixed;z-index:5;transform:translate(-50%,-100%);padding:4px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:18px;font-weight:600;pointer-events:none;white-space:nowrap}
+#toast{position:fixed;z-index:6;left:16px;right:16px;bottom:calc(72px + env(safe-area-inset-bottom));max-width:528px;margin:auto;padding:12px 16px;border-radius:10px;background:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:no-preference){.fout input{animation:s .25s}@keyframes s{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}}
+</style></head><body><main id="app"></main><nav id="nav"></nav>
+<div id="tip" hidden></div><div id="toast" role="status" hidden></div>
+<input type="file" id="file" hidden><input type="file" id="restore" hidden>
+<script src="kana.js"></script><script src="anki.js"></script><script src="app.js"></script></body></html>
